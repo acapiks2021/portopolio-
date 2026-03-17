@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tara — @acapiks</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #131313;
+    --surface2: #1c1c1c;
+    --accent: #c8a96e;
+    --accent2: #7eb8c8;
+    --text: #f0ece4;
+    --muted: #7a7570;
+    --border: rgba(255,255,255,0.07);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 2.5rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 2.5rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 70% 40%, rgba(200,169,110,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 40% at 20% 80%, rgba(126,184,200,0.08) 0%, transparent 50%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-tag {
+    font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-tag::before {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--accent);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 400;
+    line-height: 1.0;
+    margin-bottom: 0.3rem;
+    position: relative; z-index: 1;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-sub {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: var(--muted);
+    max-width: 520px;
+    margin-top: 1.5rem;
+    position: relative; z-index: 1;
+  }
+  .hero-cta {
+    margin-top: 2.5rem;
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    position: relative; z-index: 1;
+  }
+  .btn {
+    padding: 0.7rem 1.8rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem; letter-spacing: 1.5px; text-transform: uppercase;
+    text-decoration: none; cursor: pointer;
+    transition: all 0.25s;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--accent); color: #0a0a0a; font-weight: 500;
+  }
+  .btn-primary:hover { background: #d4b87e; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--text);
+    border: 0.5px solid rgba(255,255,255,0.3);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-scroll {
+    position: absolute; right: 2.5rem; bottom: 5rem;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted);
+    writing-mode: vertical-rl;
+  }
+  .hero-scroll::after {
+    content: '';
+    display: block; width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--muted), transparent);
+    margin-top: 8px;
+    animation: scrollline 2s ease-in-out infinite;
+  }
+  @keyframes scrollline {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.4); opacity: 0.4; }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 2.5rem; }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 400; line-height: 1.2;
+    margin-bottom: 3rem;
+  }
+  .section-title em { font-style: italic; color: var(--accent2); }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    max-width: 960px;
+  }
+  .about-text p { color: #a09b94; line-height: 1.9; margin-bottom: 1rem; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; border: 1px solid var(--border); }
+  .stat-item {
+    padding: 1.5rem;
+    background: var(--surface);
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.4rem; letter-spacing: 1px; }
+
+  /* ── EDUCATION ── */
+  .edu-block {
+    max-width: 680px;
+    border-left: 1px solid var(--border);
+    padding-left: 2rem;
+    position: relative;
+  }
+  .edu-item { margin-bottom: 2.5rem; position: relative; }
+  .edu-item::before {
+    content: '';
+    position: absolute; left: -2.35rem; top: 6px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
+  }
+  .edu-year { font-size: 0.75rem; letter-spacing: 2px; color: var(--accent); margin-bottom: 4px; }
+  .edu-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 4px; }
+  .edu-sub { font-size: 0.88rem; color: var(--muted); }
+
+  /* ── ORGANIZATION ── */
+  .org-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .org-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .org-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .org-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .org-card:hover::before { opacity: 1; }
+  .org-icon {
+    width: 44px; height: 44px;
+    background: var(--surface2);
+    border: 0.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--accent);
+    margin-bottom: 1.2rem;
+  }
+  .org-title { font-size: 1rem; font-weight: 500; margin-bottom: 4px; }
+  .org-role { font-size: 0.8rem; color: var(--accent); margin-bottom: 0.75rem; letter-spacing: 0.5px; }
+  .org-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── SKILLS ── */
+  .skills-wrap { max-width: 680px; }
+  .skill-row {
+    display: flex; align-items: center; gap: 1.5rem;
+    padding: 1rem 0; border-bottom: 0.5px solid var(--border);
+  }
+  .skill-name { width: 180px; font-size: 0.88rem; color: var(--muted); flex-shrink: 0; }
+  .skill-bar { flex: 1; height: 2px; background: var(--surface2); position: relative; }
+  .skill-fill {
+    height: 100%; background: var(--accent);
+    transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .skill-pct { width: 40px; text-align: right; font-size: 0.82rem; color: var(--accent); }
+
+  /* ── ACHIEVEMENTS ── */
+  .achieve-list { max-width: 680px; display: flex; flex-direction: column; gap: 0; }
+  .achieve-item {
+    display: flex; gap: 2rem; align-items: flex-start;
+    padding: 1.4rem 0; border-bottom: 0.5px solid var(--border);
+  }
+  .achieve-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; color: var(--surface2); line-height: 1; flex-shrink: 0; width: 40px;
+  }
+  .achieve-title { font-size: 0.95rem; font-weight: 500; margin-bottom: 2px; }
+  .achieve-sub { font-size: 0.82rem; color: var(--muted); }
+
+  /* ── CONTACT ── */
+  .contact-inner {
+    max-width: 640px;
+    text-align: center;
+    margin: 0 auto;
+  }
+  .contact-inner p { color: var(--muted); font-size: 1rem; margin-bottom: 2.5rem; }
+  .contact-links {
+    display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;
+    margin-top: 2.5rem;
+  }
+  .contact-link {
+    padding: 0.6rem 1.4rem;
+    border: 0.5px solid var(--border);
+    font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    transition: all 0.25s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 2.5rem;
+    border-top: 0.5px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  footer p { font-size: 0.78rem; color: var(--muted); }
+  .footer-ig { font-size: 0.78rem; color: var(--accent); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 720px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero, section { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-scroll { display: none; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">acapiks</a>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#edu">Pendidikan</a></li>
+    <li><a href="#org">Organisasi</a></li>
+    <li><a href="#skills">Skill</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-tag">Mahasiswa · Aktivis · Informatika</div>
+  <h1>Tara,<br><em>a next innovative</em><br>leader.</h1>
+  <p class="hero-sub">
+    Mahasiswa S1 Teknologi Informasi Telkom University Jakarta — aktif berorganisasi,
+    membangun koneksi, dan tumbuh bersama komunitas kampus.
+  </p>
+  <div class="hero-cta">
+    <a href="#about" class="btn btn-primary">Kenali Saya</a>
+    <a href="#contact" class="btn btn-outline">Hubungi Saya</a>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label fade-up">Tentang</div>
+  <h2 class="section-title fade-up">Seorang <em>pemimpin</em><br>masa depan.</h2>
+  <div class="about-grid">
+    <div class="about-text fade-up">
+      <p>
+        Halo! Aku <strong>Tara</strong>, lahir pada 4 November 2006, saat ini menempuh studi
+        <strong>S1 Teknologi Informasi</strong> di <strong>Telkom University Jakarta</strong>.
+      </p>
+      <p>
+        Aku dipercaya menjadi anggota <strong>DPM (Dewan Perwakilan Mahasiswa)</strong>
+        di bidang <strong>Humas Internal</strong> — bertugas membangun komunikasi yang kuat
+        antar mahasiswa dan civitas akademika kampus.
+      </p>
+      <p>
+        Di luar akademik, aku aktif mengikuti berbagai kegiatan kampus, kompetisi, dan eksplorasi
+        alam. Percaya bahwa pemimpin terbaik lahir dari pengalaman nyata.
+      </p>
+    </div>
+    <div class="fade-up">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-num">31</div>
+          <div class="stat-label">Kiriman IG</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">665</div>
+          <div class="stat-label">Pengikut</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2025</div>
+          <div class="stat-label">Angkatan</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">TI</div>
+          <div class="stat-label">Jurusan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="edu" style="background: var(--surface); border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border);">
+  <div class="section-label fade-up">Pendidikan</div>
+  <h2 class="section-title fade-up">Riwayat <em>akademik</em>.</h2>
+  <div class="edu-block fade-up">
+    <div class="edu-item">
+      <div class="edu-year">2025 — Sekarang</div>
+      <div class="edu-title">S1 Teknologi Informasi</div>
+      <div class="edu-sub">Telkom University Jakarta · Jakarta, Indonesia</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">2022 — 2025</div>
+      <div class="edu-title">SMA / Sederajat</div>
+      <div class="edu-sub">Aktif dalam kegiatan pramuka & kepemimpinan sekolah</div>
+    </div>
+    <div class="edu-item" style="margin-bottom: 0;">
+      <div class="edu-year">PKKMB · 2025</div>
+      <div class="edu-title">Orientasi Mahasiswa Baru</div>
+      <div class="edu-sub">Telkom University Jakarta — Pengenalan Kehidupan Kampus Mahasiswa Baru</div>
+    </div>
+  </div>
+</section>
+
+<!-- ORGANIZATION -->
+<section id="org">
+  <div class="section-label fade-up">Organisasi</div>
+  <h2 class="section-title fade-up">Aktif & <em>berkontribusi</em>.</h2>
+  <div class="org-grid">
+    <div class="org-card fade-up">
+      <div class="org-icon">D</div>
+      <div class="org-title">DPM — Dewan Perwakilan Mahasiswa</div>
+      <div class="org-role">Humas Internal · 2025 — Sekarang</div>
+      <div class="org-desc">
+        Bertanggung jawab atas komunikasi internal mahasiswa, penyebaran informasi keorganisasian,
+        dan mempererat hubungan antar anggota civitas kampus Telkom University Jakarta.
+      </div>
+    </div>
+    <div class="org-card fade-up" style="transition-delay: 0.1s;">
+      <div class="org-icon">P</div>
+      <div class="org-title">Pramuka</div>
+      <div class="org-role">Anggota Aktif · SMA</div>
+      <div class="org-desc">
+        Melatih jiwa kepemimpinan, kemandirian, dan kerja sama tim melalui berbagai kegiatan
+        kepramukaan dan pengabdian masyarakat.
+      </div>
+    </div>
+    <div class="org-card fade-up" style="transition-delay: 0.2s;">
+      <div class="org-icon">K</div>
+      <div class="org-title">Kompetisi Indonesia Connect</div>
+      <div class="org-role">Peserta · Putra6</div>
+      <div class="org-desc">
+        Berpartisipasi dalam kompetisi nasional bersama tim, mengasah kemampuan kolaborasi
+        dan inovasi teknologi tingkat mahasiswa.
+      </div>
+    </div>
+    <div class="org-card fade-up" style="transition-delay: 0.3s;">
+      <div class="org-icon">S</div>
+      <div class="org-title">SABDA 2025 Graduation</div>
+      <div class="org-role">Peserta · 2025</div>
+      <div class="org-desc">
+        Mengikuti acara wisuda dan perayaan SABDA Dua Puluh Lima bersama teman-teman seperjuangan,
+        menandai babak baru perjalanan hidup.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background: var(--surface); border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border);">
+  <div class="section-label fade-up">Keahlian</div>
+  <h2 class="section-title fade-up">Apa yang bisa<br><em>aku lakukan</em>.</h2>
+  <div class="skills-wrap fade-up">
+    <div class="skill-row">
+      <span class="skill-name">Komunikasi Internal</span>
+      <div class="skill-bar"><div class="skill-fill" data-w="88" style="width:0%"></div></div>
+      <span class="skill-pct">88%</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Public Relations</span>
+      <div class="skill-bar"><div class="skill-fill" data-w="82" style="width:0%"></div></div>
+      <span class="skill-pct">82%</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Kepemimpinan</span>
+      <div class="skill-bar"><div class="skill-fill" data-w="85" style="width:0%"></div></div>
+      <span class="skill-pct">85%</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Manajemen Organisasi</span>
+      <div class="skill-bar"><div class="skill-fill" data-w="78" style="width:0%"></div></div>
+      <span class="skill-pct">78%</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Teknologi Informasi</span>
+      <div class="skill-bar"><div class="skill-fill" data-w="75" style="width:0%"></div></div>
+      <span class="skill-pct">75%</span>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Fotografi & Konten</span>
+      <div class="skill-bar"><div class="skill-fill" data-w="80" style="width:0%"></div></div>
+      <span class="skill-pct">80%</span>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achieve">
+  <div class="section-label fade-up">Pencapaian</div>
+  <h2 class="section-title fade-up">Momen yang<br><em>berkesan</em>.</h2>
+  <div class="achieve-list fade-up">
+    <div class="achieve-item">
+      <div class="achieve-num">01</div>
+      <div>
+        <div class="achieve-title">Indonesia Connect — Kompetisi Nasional</div>
+        <div class="achieve-sub">Berpartisipasi dalam kompetisi nasional antar universitas bersama tim</div>
+      </div>
+    </div>
+    <div class="achieve-item">
+      <div class="achieve-num">02</div>
+      <div>
+        <div class="achieve-title">Amanah sebagai Humas Internal DPM</div>
+        <div class="achieve-sub">Dipercaya memimpin komunikasi internal mahasiswa Telkom University Jakarta</div>
+      </div>
+    </div>
+    <div class="achieve-item">
+      <div class="achieve-num">03</div>
+      <div>
+        <div class="achieve-title">SABDA 2025 — Wisuda & Perayaan</div>
+        <div class="achieve-sub">Merayakan pencapaian bersama rekan-rekan seperjuangan</div>
+      </div>
+    </div>
+    <div class="achieve-item">
+      <div class="achieve-num">04</div>
+      <div>
+        <div class="achieve-title">Duta Jam Masuk</div>
+        <div class="achieve-sub">Dipercaya sebagai duta kampanye kedisiplinan kampus</div>
+      </div>
+    </div>
+    <div class="achieve-item">
+      <div class="achieve-num">05</div>
+      <div>
+        <div class="achieve-title">Eksplorasi: Situ Gunung, Gunung Luhur & Bandung</div>
+        <div class="achieve-sub">Aktif mengeksplorasi alam dan budaya Indonesia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background: var(--surface); border-top: 0.5px solid var(--border);">
+  <div class="contact-inner">
+    <div class="section-label fade-up" style="text-align:center;">Kontak</div>
+    <h2 class="section-title fade-up" style="text-align:center;">Mari <em>terhubung</em>.</h2>
+    <p class="fade-up">
+      Tertarik berkolaborasi, berdiskusi, atau sekadar menyapa?
+      Aku terbuka untuk koneksi baru dan peluang yang bermakna.
+    </p>
+    <a href="mailto:acapiks@gmail.com" class="btn btn-primary fade-up" style="display:inline-block;">
+      Kirim Pesan
+    </a>
+    <div class="contact-links fade-up">
+      <a href="https://instagram.com/acapiks" class="contact-link" target="_blank">Instagram</a>
+      <a href="https://threads.net/acapiks" class="contact-link" target="_blank">Threads</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Tara · acapiks · Telkom University Jakarta</p>
+  <a href="https://instagram.com/acapiks" class="footer-ig" target="_blank">@acapiks</a>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // animate skill bars
+        if (e.target.classList.contains('skills-wrap')) {
+          document.querySelectorAll('.skill-fill').forEach(bar => {
+            bar.style.width = bar.dataset.w + '%';
+          });
+        }
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Smooth nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        window.scrollTo({ top: target.offsetTop - 70, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
